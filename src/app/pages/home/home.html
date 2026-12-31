@@ -1,1 +1,153 @@
-<p>home works!</p>
+<div class="home-container">
+  <div class="welcome-container">
+    <div class="welcome-wrapper">
+      <div class="welcome">
+        <p class="welcome-text m-0">Selamat datang di Inovasy Apps!</p>
+        <p class="welcome-text2 m-0">Cepat dan mudah dengan aplikasi terintegrasi</p>
+      </div>
+
+      <div class="search-box">
+        <input type="text" placeholder="Cari halaman..." [formControl]="menuControl" />
+        @if (menuControl.value === '') {
+          <i class="ri-search-line cursor-pointer"></i>
+        } @else {
+          <i
+            class="ri-delete-back-2-fill cursor-pointer"
+            (click)="menuControl.setValue('')"
+          ></i>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-padding">
+    @if (menuType() === recommendation) {
+      <div class="menu-wrapper">
+        @if (menuControl.value === '' || filteredMenu().length > 0) {
+          <div class="menu-border">
+            @if (menuControl.value === '') {
+              <p class="recom-text">Rekomendasi halaman untukmu!</p>
+              <div class="menu-container">
+                @for (menu of recommendedMenus(); track menu.link) {
+                  <ng-container *appHasPermission="[menu.roleModulName]">
+                    <a class="menu-box" [routerLink]="['/', menu.link]">
+                      <div class="title-wrapper">
+                        <div class="d-flex">
+                          <p class="menu-title">{{ menu.title }}</p>
+                          <i class="ri-arrow-right-s-line"></i>
+                        </div>
+                      </div>
+                      <span
+                        class="menu-category"
+                        [style.border-color]="menu.color"
+                        [style.color]="menu.color"
+                      >
+                        {{ menu.category }}
+                      </span>
+                    </a>
+                  </ng-container>
+                }
+              </div>
+            } @else {
+              <div class="menu-container">
+                @for (menu of filteredMenu(); track menu.link) {
+                  <ng-container *appHasPermission="[menu.roleModulName]">
+                    <a class="menu-box" [routerLink]="['/', menu.link]">
+                      <div class="title-wrapper">
+                        <div class="d-flex">
+                          <div class="menu-title" [innerHTML]="menu.title"></div>
+                          <i class="ri-arrow-right-s-line"></i>
+                        </div>
+                      </div>
+                      <span
+                        class="menu-category"
+                        [style.border-color]="menu.color"
+                        [style.color]="menu.color"
+                      >
+                        {{ menu.category }}
+                      </span>
+                    </a>
+                  </ng-container>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <div class="menu-type">
+          <p class="m-0 text-center">
+            Tidak menemukan halaman yang kamu cari? Lakukan pencarian atau
+            <span class="text-primary cursor-pointer" (click)="changeMenuType(categories)">
+              pilih kategori
+            </span>
+          </p>
+          <p class="m-0 mt-2 text-center fw-light font-12 text-secondary">
+            Inovasy App {{ lastVersion }}
+          </p>
+        </div>
+      </div>
+    } @else if (menuType() === categories) {
+      <div class="menu-wrapper">
+        <div class="menu-border">
+          <p class="recom-text">Cari halaman sesuai kategori!</p>
+
+          <div
+            class="category-container"
+            [class.mar-bot]="filteredMenu().length > 0"
+          >
+            @for (menu of menus(); track menu.category) {
+              <div
+                class="category-box cursor-pointer"
+                [class.border-primary]="menu.checked"
+                (click)="selectCategory(menu.category)"
+              >
+                <input
+                  type="checkbox"
+                  class="cursor-pointer"
+                  [checked]="menu.checked"
+                  (click)="$event.stopPropagation()"
+                  (change)="selectCategory(menu.category)"
+                />
+                <span>{{ menu.category }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="menu-container">
+            @for (menu of filteredMenu(); track menu.link) {
+              <ng-container *appHasPermission="[menu.roleModulName]">
+                <a class="menu-box" [routerLink]="['/', menu.link]">
+                  <div class="title-wrapper">
+                    <div class="d-flex">
+                      <div class="menu-title" [innerHTML]="menu.title"></div>
+                      <i class="ri-arrow-right-s-line"></i>
+                    </div>
+                  </div>
+                  <span
+                    class="menu-category"
+                    [style.border-color]="menu.color"
+                    [style.color]="menu.color"
+                  >
+                    {{ menu.category }}
+                  </span>
+                </a>
+              </ng-container>
+            }
+          </div>
+        </div>
+
+        <div class="menu-type">
+          <p class="m-0 text-center">
+            Tidak menemukan halaman yang kamu cari? Lakukan pencarian atau
+            <span class="text-primary cursor-pointer" (click)="changeMenuType(recommendation)">
+              lihat rekomendasi
+            </span>
+          </p>
+          <p class="m-0 mt-2 text-center fw-light font-12 text-secondary">
+            Inovasy App {{ lastVersion }}
+          </p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
