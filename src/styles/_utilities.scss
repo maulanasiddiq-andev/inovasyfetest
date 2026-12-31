@@ -1,0 +1,28 @@
+.d-flex { display: flex; }
+.d-none { display: none !important; }
+.justify-content-center { justify-content: center; }
+.align-items-center { align-items: center; }
+.w-100 { width: 100%; }
+.m-0 { margin: 0; }
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: var(--space-1); }
+.me-1 { margin-right: var(--space-1); }
+.px-2 { padding-inline: var(--space-2); }
+.px-3 { padding-inline: var(--space-3); }
+.rounded { border-radius: var(--radius-sm); }
+.text-center { text-align: center; }
+.text-capitalize { text-transform: capitalize; }
+.text-primary { color: var(--color-primary); }
+.text-secondary, .text-muted { color: var(--color-muted); }
+.text-danger { color: var(--color-danger); }
+.fw-light { font-weight: 300; }
+.fw-normal { font-weight: 400; }
+.fw-semi-bold { font-weight: 600; }
+.font-12 { font-size: 0.75rem; }
+.font-13 { font-size: 0.8125rem; }
+.font-14 { font-size: 0.875rem; }
+.cursor-pointer { cursor: pointer; }
+.border-primary { border-color: var(--color-primary) !important; }

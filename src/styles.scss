@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/tokens';
+@use './styles/base';
+@use './styles/buttons';
+@use './styles/forms';
+@use './styles/auth';
+@use './styles/home';
+@use './styles/loading';
+@use './styles/utilities';

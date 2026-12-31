@@ -30,7 +30,7 @@
               <div class="menu-container">
                 @for (menu of recommendedMenus(); track menu.link) {
                   <ng-container *appHasPermission="[menu.roleModulName]">
-                    <a class="menu-box" [routerLink]="['/', menu.link]">
+                    <a class="menu-box" [routerLink]="'/' + menu.link">
                       <div class="title-wrapper">
                         <div class="d-flex">
                           <p class="menu-title">{{ menu.title }}</p>
@@ -52,7 +52,7 @@
               <div class="menu-container">
                 @for (menu of filteredMenu(); track menu.link) {
                   <ng-container *appHasPermission="[menu.roleModulName]">
-                    <a class="menu-box" [routerLink]="['/', menu.link]">
+                    <a class="menu-box" [routerLink]="'/' + menu.link">
                       <div class="title-wrapper">
                         <div class="d-flex">
                           <div class="menu-title" [innerHTML]="menu.title"></div>
@@ -72,6 +72,12 @@
               </div>
             }
           </div>
+        }
+
+        @if (menuControl.value !== '' && filteredMenu().length === 0) {
+          <p class="text-center text-muted mt-2">
+            Halaman "{{ menuControl.value }}" tidak ditemukan.
+          </p>
         }
 
         <div class="menu-type">
@@ -116,7 +122,7 @@
           <div class="menu-container">
             @for (menu of filteredMenu(); track menu.link) {
               <ng-container *appHasPermission="[menu.roleModulName]">
-                <a class="menu-box" [routerLink]="['/', menu.link]">
+                <a class="menu-box" [routerLink]="'/' + menu.link">
                   <div class="title-wrapper">
                     <div class="d-flex">
                       <div class="menu-title" [innerHTML]="menu.title"></div>
