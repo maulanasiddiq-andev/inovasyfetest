@@ -1,3 +1,4 @@
+import { FeatureName } from "../enums/feature-name";
 import { RoleModulName } from "../enums/role-modul-name";
 
 export const homeMenus = [
@@ -11,6 +12,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data penjualan",
         link: "pos/transaksi/penjualan",
         roleModulName: RoleModulName.DaftarPenjualan,
+        featureName: FeatureName.Penjualan,
         recommended: true
       },
       {
@@ -18,6 +20,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pembayaran penjualan",
         link: "pos/transaksi/pembayaran-penjualan",
         roleModulName: RoleModulName.DaftarPembayaranPenjualan,
+        featureName: FeatureName.PembayaranPenjualan,
         recommended: true
       },
       {
@@ -25,6 +28,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data retur penjualan",
         link: "pos/transaksi/retur-penjualan",
         roleModulName: RoleModulName.DaftarReturPenjualan,
+        featureName: FeatureName.ReturPenjualan,
         recommended: false
       },
       {
@@ -32,6 +36,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pembayaran retur penjualan",
         link: "pos/transaksi/pembayaran-retur-penjualan",
         roleModulName: RoleModulName.DaftarPembayaranReturPenjualan,
+        featureName: FeatureName.PembayaranReturPenjualan,
         recommended: false
       },
       {
@@ -39,6 +44,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pembelian",
         link: "pos/transaksi/pembelian",
         roleModulName: RoleModulName.DaftarPembelian,
+        featureName: FeatureName.Pembelian,
         recommended: true
       },
       {
@@ -46,6 +52,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pembayaran pembelian",
         link: "pos/transaksi/pembayaran-pembelian",
         roleModulName: RoleModulName.DaftarPembayaranPembelian,
+        featureName: FeatureName.PembayaranPembelian,
         recommended: false
       },
       {
@@ -53,6 +60,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data retur pembelian",
         link: "pos/transaksi/retur-pembelian",
         roleModulName: RoleModulName.DaftarReturPembelian,
+        featureName: FeatureName.ReturPembelian,
         recommended: false
       },
       {
@@ -60,6 +68,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pembayaran retur pembelian",
         link: "pos/transaksi/pembayaran-retur-pembelian",
         roleModulName: RoleModulName.DaftarPembayaranReturPembelian,
+        featureName: FeatureName.PembayaranReturPembelian,
         recommended: false
       },
     ]
@@ -74,6 +83,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data konsinyasi",
         link: "pos/konsinyasi/konsinyasi",
         roleModulName: RoleModulName.DaftarKonsinyasi,
+        featureName: FeatureName.Konsinyasi,
         recommended: false
       },
       {
@@ -81,6 +91,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data refil konsinyasi",
         link: "pos/konsinyasi/konsinyasi-refill",
         roleModulName: RoleModulName.DaftarKonsinyasiRefill,
+        featureName: FeatureName.Refil,
         recommended: false
       },
       {
@@ -88,6 +99,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data retur konsinyasi",
         link: "pos/konsinyasi/konsinyasi-retur",
         roleModulName: RoleModulName.DaftarKonsinyasiRetur,
+        featureName: FeatureName.Retur,
         recommended: false
       },
       {
@@ -95,6 +107,7 @@ export const homeMenus = [
         description: "Tambah dan hapus data kunjungan konsinyasi",
         link: "pos/konsinyasi/kunjungan-konsinyasi",
         roleModulName: RoleModulName.DaftarKunjunganKonsinyasi,
+        featureName: FeatureName.Kunjungan,
         recommended: false
       },
     ]
@@ -109,6 +122,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data stok opname",
         link: "pos/persediaan/stok-opname",
         roleModulName: RoleModulName.DaftarStokOpname,
+        featureName: FeatureName.StokOpname,
         recommended: false
       },
       {
@@ -116,6 +130,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data stok transfer",
         link: "pos/persediaan/stok-transfer",
         roleModulName: RoleModulName.DaftarStokTransfer,
+        featureName: FeatureName.StokTransfer,
         recommended: false
       },
       {
@@ -123,6 +138,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data kartu stok",
         link: "pos/persediaan/kartu-stok",
         roleModulName: RoleModulName.DaftarKartuStok,
+        featureName: FeatureName.KartuStok,
         recommended: false
       },
     ]
@@ -137,6 +153,7 @@ export const homeMenus = [
         description: "Visualisasi data penjualan",
         link: "dashboard/penjualan",
         roleModulName: RoleModulName.DashboardPenjualan,
+        featureName: FeatureName.DashboardPenjualan,
         recommended: true
       },
       {
@@ -144,6 +161,7 @@ export const homeMenus = [
         description: "Visualisasi data pembelian",
         link: "dashboard/pembelian",
         roleModulName: RoleModulName.DashboardPembelian,
+        featureName: FeatureName.DashboardPembelian,
         recommended: false
       }
     ]
@@ -158,6 +176,7 @@ export const homeMenus = [
         description: "Visualisasi data laba penjualan",
         link: "laporan/laba-penjualan",
         roleModulName: RoleModulName.LaporanLabaPenjualan,
+        featureName: FeatureName.LaporanLabaPenjualan,
         recommended: true
       },
       {
@@ -165,6 +184,7 @@ export const homeMenus = [
         description: "Visualisasi data laba penjualan produk",
         link: "laporan/laba-penjualan-produk",
         roleModulName: RoleModulName.LaporanLabaPenjualanProduk,
+        featureName: FeatureName.LaporanLabaPenjualanProduk,
         recommended: false
       },
       {
@@ -172,6 +192,7 @@ export const homeMenus = [
         description: "Visualisasi data penjualan produk",
         link: "laporan/penjualan-produk",
         roleModulName: RoleModulName.LaporanPenjualanProduk,
+        featureName: FeatureName.LaporanPenjualanProduk,
         recommended: false
       },
       {
@@ -179,6 +200,7 @@ export const homeMenus = [
         description: "Visualisasi data penjualan sales",
         link: "laporan/penjualan-sales",
         roleModulName: RoleModulName.LaporanPenjualanSales,
+        featureName: FeatureName.LaporanPenjualanSales,
         recommended: false
       },
       {
@@ -186,6 +208,7 @@ export const homeMenus = [
         description: "Visualisasi data penjualan pelanggan",
         link: "laporan/penjualan-pelanggan",
         roleModulName: RoleModulName.LaporanPenjualanPelanggan,
+        featureName: FeatureName.LaporanPenjualanPelanggan,
         recommended: false
       },
       {
@@ -193,6 +216,7 @@ export const homeMenus = [
         description: "Visualisasi data penjualan wilayah",
         link: "laporan/penjualan-wilayah",
         roleModulName: RoleModulName.LaporanPenjualanWilayah,
+        featureName: FeatureName.LaporanPenjualanWilayah,
         recommended: false
       },
       {
@@ -200,6 +224,7 @@ export const homeMenus = [
         description: "Visualisasi data pembelian produk",
         link: "laporan/pembelian-produk",
         roleModulName: RoleModulName.LaporanPembelianProduk,
+        featureName: FeatureName.LaporanPembelianProduk,
         recommended: false
       },
       {
@@ -207,6 +232,7 @@ export const homeMenus = [
         description: "Visualisasi data pembelian supplier",
         link: "laporan/pembelian-supplier",
         roleModulName: RoleModulName.LaporanPembelianSupplier,
+        featureName: FeatureName.LaporanPembelianSupplier,
         recommended: false
       },
       {
@@ -214,6 +240,7 @@ export const homeMenus = [
         description: "Visualisasi data hutang pembelian",
         link: "laporan/hutang-pembelian",
         roleModulName: RoleModulName.LaporanHutangPembelian,
+        featureName: FeatureName.LaporanHutangPembelian,
         recommended: false
       },
       {
@@ -221,6 +248,7 @@ export const homeMenus = [
         description: "Visualisasi data pembayaran hutang",
         link: "laporan/pembayaran-hutang",
         roleModulName: RoleModulName.LaporanPembayaranHutang,
+        featureName: FeatureName.LaporanPembayaranHutang,
         recommended: false
       },
       {
@@ -228,6 +256,7 @@ export const homeMenus = [
         description: "Visualisasi data piutang penjualan",
         link: "laporan/piutang-penjualan",
         roleModulName: RoleModulName.LaporanPiutangPenjualan,
+        featureName: FeatureName.LaporanPiutangPenjualan,
         recommended: false
       },
       {
@@ -235,6 +264,7 @@ export const homeMenus = [
         description: "Visualisasi data pembayaran piutang",
         link: "laporan/pembayaran-piutang",
         roleModulName: RoleModulName.LaporanPembayaranPiutang,
+        featureName: FeatureName.LaporanPembayaranPiutang,
         recommended: false
       },
       {
@@ -242,6 +272,7 @@ export const homeMenus = [
         description: "Visualisasi data persediaan produk",
         link: "laporan/persediaan-produk",
         roleModulName: RoleModulName.LaporanPersediaanProduk,
+        featureName: FeatureName.LaporanPersediaanProduk,
         recommended: false
       },
       {
@@ -249,6 +280,7 @@ export const homeMenus = [
         description: "Visualisasi data persediaan konsinyasi produk",
         link: "laporan/persediaan-konsinyasi-produk",
         roleModulName: RoleModulName.LaporanPersediaanProduk,
+        featureName: FeatureName.LaporanPersediaanKonsinyasiProduk,
         recommended: false
       },
       {
@@ -256,6 +288,7 @@ export const homeMenus = [
         description: "Visualisasi data konsinyasi",
         link: "laporan/konsinyasi",
         roleModulName: RoleModulName.LaporanKonsinyasi,
+        featureName: FeatureName.LaporanKonsinyasi,
         recommended: false
       },
       {
@@ -263,6 +296,7 @@ export const homeMenus = [
         description: "Visualisasi data kunjungan konsinyasi",
         link: "laporan/kunjungan-konsinyasi",
         roleModulName: RoleModulName.LaporanKunjunganKonsinyasi,
+        featureName: FeatureName.LaporanKunjunganKonsinyasi,
         recommended: false
       },
       {
@@ -270,6 +304,7 @@ export const homeMenus = [
         description: "Data laporan harian",
         link: "laporan/harian",
         roleModulName: RoleModulName.LaporanHarian,
+        featureName: FeatureName.LaporanHarian,
         recommended: true
       },
       {
@@ -291,6 +326,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pemasukan",
         link: "pos/akuntansi/pemasukan",
         roleModulName: RoleModulName.DaftarPemasukan,
+        featureName: FeatureName.Pemasukan,
         recommended: true
       },
       {
@@ -298,6 +334,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pengeluaran",
         link: "pos/akuntansi/pengeluaran",
         roleModulName: RoleModulName.DaftarPengeluaran,
+        featureName: FeatureName.Pengeluaran,
         recommended: true
       },
       {
@@ -305,6 +342,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data jurnal akun",
         link: "pos/akuntansi/jurnal",
         roleModulName: RoleModulName.DaftarJurnal,
+        featureName: FeatureName.JurnalAkun,
         recommended: false
       },
     ]
@@ -319,6 +357,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pelanggan",
         link: "admin/masterdata/pelanggan",
         roleModulName: RoleModulName.DaftarPelanggan,
+        featureName: FeatureName.DataPelanggan,
         recommended: true
       },
       {
@@ -326,6 +365,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data grup pelanggan",
         link: "admin/masterdata/group-pelanggan",
         roleModulName: RoleModulName.DaftarGroupPelanggan,
+        featureName: FeatureName.GrupPelanggan,
         recommended: false
       },
       {
@@ -333,6 +373,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data tipe pelanggan",
         link: "admin/masterdata/tipe-pelanggan",
         roleModulName: RoleModulName.DaftarTipePelanggan,
+        featureName: FeatureName.TipePelanggan,
         recommended: false
       },
       {
@@ -340,6 +381,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data tag pelanggan",
         link: "admin/masterdata/tag-pelanggan",
         roleModulName: RoleModulName.DaftarTagPelanggan,
+        featureName: FeatureName.TagPelanggan,
         recommended: false
       },
       {
@@ -347,6 +389,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data produk",
         link: "admin/masterdata/produk",
         roleModulName: RoleModulName.DaftarProduk,
+        featureName: FeatureName.Produk,
         recommended: true
       },
       {
@@ -354,6 +397,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data jenis produk",
         link: "admin/masterdata/jenis",
         roleModulName: RoleModulName.DaftarJenis,
+        featureName: FeatureName.Jenis,
         recommended: false
       },
       {
@@ -361,6 +405,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data satuan produk",
         link: "admin/masterdata/satuan",
         roleModulName: RoleModulName.DaftarSatuan,
+        featureName: FeatureName.Satuan,
         recommended: false
       },
       {
@@ -368,6 +413,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data merek produk",
         link: "admin/masterdata/merek",
         roleModulName: RoleModulName.DaftarMerek,
+        featureName: FeatureName.Merek,
         recommended: false
       },
       {
@@ -375,6 +421,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data gudang",
         link: "admin/masterdata/gudang",
         roleModulName: RoleModulName.DaftarGudang,
+        featureName: FeatureName.Gudang,
         recommended: false
       },
       {
@@ -382,6 +429,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data supplier",
         link: "admin/masterdata/supplier",
         roleModulName: RoleModulName.DaftarSupplier,
+        featureName: FeatureName.Supplier,
         recommended: true
       },
       {
@@ -389,6 +437,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data karyawan",
         link: "admin/masterdata/karyawan",
         roleModulName: RoleModulName.DaftarKaryawan,
+        featureName: FeatureName.Karyawan,
         recommended: false
       },
       {
@@ -396,6 +445,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data jabatan",
         link: "admin/masterdata/jabatan",
         roleModulName: RoleModulName.DaftarJabatan,
+        featureName: FeatureName.Jabatan,
         recommended: false
       },
       {
@@ -403,6 +453,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data metode pembayaran",
         link: "admin/masterdata/metode-pembayaran",
         roleModulName: RoleModulName.DaftarMetodePembayaran,
+        featureName: FeatureName.MetodePembayaran,
         recommended: false
       },
       {
@@ -410,6 +461,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data sales channel",
         link: "admin/masterdata/saleschannel",
         roleModulName: RoleModulName.DaftarSalesChannel,
+        featureName: FeatureName.SalesChannel,
         recommended: false
       },
       {
@@ -417,6 +469,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data kurir",
         link: "admin/masterdata/kurir",
         roleModulName: RoleModulName.DaftarKurir,
+        featureName: FeatureName.Kurir,
         recommended: false
       },
       {
@@ -424,6 +477,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data wilayah",
         link: "admin/masterdata/wilayah",
         roleModulName: RoleModulName.DaftarWilayah,
+        featureName: FeatureName.Wilayah,
         recommended: false
       },
     ]
@@ -438,6 +492,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data harga grosir",
         link: "admin/managementharga/harga-grosir",
         roleModulName: RoleModulName.DaftarHargaGrosir,
+        featureName: FeatureName.HargaGrosir,
         recommended: false
       },
     ]
@@ -452,6 +507,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data jenis akun",
         link: "admin/akuntansi/jenis-akun",
         roleModulName: RoleModulName.DaftarJenisAkun,
+        featureName: FeatureName.JenisAkun,
         recommended: false
       },
       {
@@ -459,6 +515,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pajak",
         link: "admin/akuntansi/pajak",
         roleModulName: RoleModulName.DaftarPajak,
+        featureName: FeatureName.Pajak,
         recommended: false
       },
       {
@@ -466,6 +523,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data akun",
         link: "admin/akuntansi/akun",
         roleModulName: RoleModulName.DaftarAkun,
+        featureName: FeatureName.Akun,
         recommended: false
       },
       {
@@ -473,6 +531,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data mapping akun",
         link: "admin/akuntansi/mapping-akun",
         roleModulName: RoleModulName.DaftarMappingAkun,
+        featureName: FeatureName.MappingAkun,
         recommended: false
       },
       {
@@ -480,6 +539,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data saldo awal akun",
         link: "admin/akuntansi/saldo-awal-akun",
         roleModulName: RoleModulName.DaftarSaldoAwalAkun,
+        featureName: FeatureName.SaldoAwalAkun,
         recommended: false
       },
     ]
@@ -494,6 +554,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data role",
         link: "admin/identity/role",
         roleModulName: RoleModulName.DaftarRole,
+        featureName: FeatureName.Role,
         recommended: false
       },
       {
@@ -501,6 +562,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data user",
         link: "admin/identity/user",
         roleModulName: RoleModulName.DaftarUser,
+        featureName: FeatureName.User,
         recommended: false
       },
       {
@@ -508,6 +570,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data tenant",
         link: "admin/masterdata/tenant",
         roleModulName: RoleModulName.DaftarTenant,
+        featureName: FeatureName.Tenant,
         recommended: false
       },
     ]
@@ -522,6 +585,7 @@ export const homeMenus = [
         description: "Kirim pesan untuk memperkuat hubungan dengan pelanggan",
         link: "crm-v2/pesan",
         roleModulName: RoleModulName.AksesChatWhatsApp,
+        featureName: FeatureName.Pesan,
         recommended: true
       },
       {
@@ -529,6 +593,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data aksi otomatis",
         link: "crm-v2/pesan/aksi-otomatis",
         roleModulName: RoleModulName.DaftarAutomatedAction,
+        featureName: FeatureName.AksiOtomatis,
         recommended: true
       },
       {
@@ -536,6 +601,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data format pesan",
         link: "crm-v2/pesan/format-pesan",
         roleModulName: RoleModulName.DaftarTemplateChat,
+        featureName: FeatureName.FormatPesan,
         recommended: true
       },
       {
@@ -543,6 +609,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data pesan siaran",
         link: "crm-v2/pesan/pesan-siaran",
         roleModulName: RoleModulName.DaftarMessageBroadcast,
+        featureName: FeatureName.PesanSiaran,
         recommended: true
       },
     ]
@@ -557,6 +624,7 @@ export const homeMenus = [
         description: "Tambah, ubah, dan hapus data tugas",
         link: "crm/board",
         roleModulName: RoleModulName.DaftarBoard,
+        featureName: FeatureName.Tugas,
         recommended: true
       },
     ]

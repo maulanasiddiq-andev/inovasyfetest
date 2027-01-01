@@ -16,6 +16,7 @@ import { environment } from '../../../environments/environment';
 import { homeMenus } from '../../core/config/menu-home';
 import { TenantLoginService } from '../../core/services/tenant-login-service';
 import { HasPermissionDirective } from '../../core/directives/has-permission';
+import { FeatureName } from '../../core/enums/feature-name';
 
 export interface MenuChild {
   title: string;
@@ -23,6 +24,7 @@ export interface MenuChild {
   link: string;
   roleModulName: RoleModulName;
   recommended: boolean;
+  featureName?: FeatureName;
 }
 
 export interface MenuGroup {
@@ -62,6 +64,8 @@ export class Home implements OnInit {
   readonly menuType = signal<'recommendation' | 'categories'>(this.recommendation);
   readonly searchTerm = signal('');
 
+  featureName?: FeatureName;
+
   // Derived state
   readonly selectedCategories = computed(() =>
     this.menus().filter((menu) => menu.checked)
@@ -98,7 +102,15 @@ export class Home implements OnInit {
   ngOnInit(): void {
     this.getUserDetails();
     this.menus.set(
-      homeMenus.map((menu: MenuGroup) => ({ ...menu, checked: false }))
+      homeMenus
+        .map((menu: MenuGroup) => ({
+          ...menu,
+          checked: false,
+          children: menu.children.filter(
+            (child) => !child.featureName || this.authService.hasFeature([child.featureName])
+          ),
+        }))
+        .filter((menu) => menu.children.length > 0)
     );
 
     this.menuControl.valueChanges

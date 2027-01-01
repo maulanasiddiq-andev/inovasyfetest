@@ -65,31 +65,37 @@ export class AuthService {
   }
 
   public isAuthorized(
-    authorizationType: string,
+    authorizationType: 'Role' | 'Permission' | string,
     allowedData: string[] | null
   ): boolean {
-    if (!allowedData || allowedData.length === 0) {
-      return true;
-    }
+    if (!allowedData || allowedData.length === 0) return true;
 
-    const decodeToken = this.getDecodedToken();
-    if (!decodeToken) {
-      return false;
-    }
+    const claim =
+      authorizationType === 'Role' ? 'role' :
+      authorizationType === 'Permission' ? 'moduls' : null;
+    if (!claim) return false;
 
-    if (authorizationType === 'Role') {
-      const roles = decodeToken['role'];
-      if (!roles || roles.length === 0) return false;
-      return allowedData.some((a) => roles.includes(a));
-    }
+    const owned = this.getClaimValues(claim);
+    return allowedData.some((a) => owned.includes(a));
+  }
 
-    if (authorizationType === 'Permission') {
-      const permissions = decodeToken['moduls'];
-      if (!permissions || permissions.length === 0) return false;
-      return allowedData.some((a) => permissions.includes(a));
-    }
+  /** True if the plan has ANY of the features (same rule as the backend) */
+  public hasFeature(requiredFeatures: string[] | null | undefined): boolean {
+    if (!requiredFeatures || requiredFeatures.length === 0) return true;
 
-    return false;
+    const owned = this.getClaimValues('features').map((f) => f.toLowerCase());
+
+    // 'Akuntansi_Jenis Akun' -> 'jenis akun'
+    return requiredFeatures.some((f) =>
+      owned.includes(f.slice(f.indexOf('_') + 1).toLowerCase())
+    );
+  }
+
+  /** A JWT claim is a string when there is one value, an array when there are more */
+  private getClaimValues(claim: string): string[] {
+    const value = this.getDecodedToken()?.[claim];
+    if (!value) return [];
+    return Array.isArray(value) ? value : [value];
   }
 
   public login(values: {

@@ -9,16 +9,21 @@ export const permissionGuard: CanActivateFn = (route, state) => {
   const toastrService = inject(ToastrService);
   const router = inject(Router);
 
-  const url = state.url;
-  const allowedPermissions = route.data['allowedPermissions'];
-  const isAuthorized = authService.isAuthorized('Permission', allowedPermissions);
-
-  if (!isAuthorized) {
-    toastrService.warning(ErrorMessage.NotAuthorized);
-    // Returning a UrlTree is cleaner and avoids race conditions during navigation
+  const deny = (message: string) => {
+    toastrService.warning(message);
     return router.createUrlTree(['/access-denial'], {
-      queryParams: { returnUrl: url },
+      queryParams: { returnUrl: state.url },
     });
+  };
+
+  // 1. Does the tenant's plan include this feature?
+  if (!authService.hasFeature(route.data['requiredFeatures'])) {
+    return deny(ErrorMessage.FeatureNotAvailable);
+  }
+
+  // 2. Does the user's role allow it?
+  if (!authService.isAuthorized('Permission', route.data['allowedPermissions'])) {
+    return deny(ErrorMessage.NotAuthorized);
   }
 
   return true;

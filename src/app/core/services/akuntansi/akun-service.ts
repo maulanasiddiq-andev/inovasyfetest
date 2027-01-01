@@ -6,15 +6,16 @@ import { BaseResponse } from '../../models/wrappers/base-response';
 import { SearchResponse } from '../../models/wrappers/search-response';
 import { Akun } from '../../models/akuntansi/akun';
 
+@Service()
 export class AkunService {
   #http = inject(HttpClient);
   apiUrl: string = environment.apiUrl + "akuntansi/akun/";
 
-  getAkuns(params: any, tenantId: string): Observable<BaseResponse<SearchResponse<Akun>>> {
-    return this.#http.get<BaseResponse<SearchResponse<Akun>>>(this.apiUrl + tenantId + "/search", { params: params });
+  getAkuns(params: any): Observable<BaseResponse<SearchResponse<Akun>>> {
+    return this.#http.get<BaseResponse<SearchResponse<Akun>>>(this.apiUrl + "search", { params: params });
   }
 
-  getAkunById(akunId: string, tenantId: string): Observable<BaseResponse<Akun>> {
-    return this.#http.get<BaseResponse<Akun>>(this.apiUrl + tenantId + "/getbyid/" + akunId);
+  getAkunById(akunId: string): Observable<BaseResponse<Akun>> {
+    return this.#http.get<BaseResponse<Akun>>(this.apiUrl + "getbyid/" + akunId);
   }
 }

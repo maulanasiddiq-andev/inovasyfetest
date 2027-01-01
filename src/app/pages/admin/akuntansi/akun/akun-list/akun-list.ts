@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal, TemplateRef, viewChild } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { debounceTime } from 'rxjs';
@@ -25,8 +25,6 @@ export class AkunList {
   readonly #localStorage = inject(LocalStorageService);
 
   // Tenant ID
-  private route = inject(ActivatedRoute);
-  tenantId = this.route.snapshot.paramMap.get('id');
 
   searchFilterForm = this.#fb.group({
     searchAkun: '',
@@ -192,7 +190,7 @@ export class AkunList {
     const jsonSearch = JSON.stringify(this.akunSearchParams);
     this.#localStorage.setItem('akunSearchParams', jsonSearch);
 
-    this.#akunService.getAkuns(this.akunSearchParams, this.tenantId || '')
+    this.#akunService.getAkuns(this.akunSearchParams)
       .subscribe((result) => {
         if (result.succeeded) {
           this.akun.set(result.data);
